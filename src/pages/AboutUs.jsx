@@ -2,40 +2,40 @@ import React from 'react';
 
 const leaders = [
     {
-        name: "Pastor Braimoh Solomon",
-        title: "Senior Pastor",
-        image: "EngBraimoh.png",
-        description: "Founder and visionary leader, passionate about rural evangelism and discipleship."
+        name: "Bishop S.O Academe",
+        // title: "Senior Pastor",
+        // image: "EngBraimoh.png",
+        // description: "Founder and visionary leader, passionate about rural evangelism and discipleship."
     },
     {
-        name: "Pastor Jane Smith",
-        title: "Associate Pastor",
-        image: "Assistantpastor.png",
-        description: "Leads our youth and women’s ministries, dedicated to raising firebrand preachers."
+        name: "Pst Prof. J. Ojediran",
+        // title: "Associate Pastor",
+        // image: "Assistantpastor.png",
+        // description: "Leads our youth and women’s ministries, dedicated to raising firebrand preachers."
     },
    {
-        name: "Pastor Braimoh Solomon",
-        title: "Senior Pastor",
-        image: "EngBraimoh.png",
-        description: "Founder and visionary leader, passionate about rural evangelism and discipleship."
+        name: "Rev. Dr. V.E. Momoh",
+        // title: "Senior Pastor",
+        // image: "EngBraimoh.png",
+        // description: "Founder and visionary leader, passionate about rural evangelism and discipleship."
     },
     {
-        name: "Pastor Jane Smith",
-        title: "Associate Pastor",
-        image: "Assistantpastor.png",
-        description: "Leads our youth and women’s ministries, dedicated to raising firebrand preachers."
+        name: "Mrs Ajuwon",
+        // title: "Associate Pastor",
+        // image: "Assistantpastor.png",
+        // description: "Leads our youth and women’s ministries, dedicated to raising firebrand preachers."
     },
     {
-        name: "Pastor Braimoh Solomon",
-        title: "Senior Pastor",
-        image: "EngBraimoh.png",
-        description: "Founder and visionary leader, passionate about rural evangelism and discipleship."
+        name: "Prof. C.O Aremu",
+        // title: "Senior Pastor",
+        // image: "EngBraimoh.png",
+        // description: "Founder and visionary leader, passionate about rural evangelism and discipleship."
     },
      {
-        name: "Pastor Braimoh Solomon",
-        title: "Senior Pastor",
-        image: "EngBraimoh.png",
-        description: "Founder and visionary leader, passionate about rural evangelism and discipleship."
+        name: "Mr. Folarin Akanni",
+        // title: "Senior Pastor",
+        // image: "EngBraimoh.png",
+        // description: "Founder and visionary leader, passionate about rural evangelism and discipleship."
     },
     // Add more leaders as needed
 ];
@@ -135,16 +135,16 @@ const AboutUs = () => {
                     <li><strong>Unity:</strong> Building a global family in Christ</li>
                 </ul>
                 {/* Meet Our Leaders (no video background) */}
-                <div className="bg-black-300 bg-opacity-95 rounded-lg shadow-lg mt-10 p-6">
+                <div className="bg-black-300 bg-opacity-95 rounded-lg shadow-lg mt-10 p-6 w-96">
                     <h2 className="text-2xl font-semibold mb-2 text-black">Our Board of Trusties👨‍⚖️</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {leaders.map((leader, idx) => (
                             <div key={idx} className="bg-zinc-400 p-4 rounded text-black">
-                                <img
+                                {/* <img
                                     src={`/${leader.image}`}
                                     alt={leader.name}
                                     className="w-64 h-64 object-cover rounded-lg mx-auto mb-2 shadow"
-                                />
+                                /> */}
                                 <h3 className="font-bold">{leader.name}</h3>
                                 <p className="italic">{leader.title}</p>
                                 <p>{leader.description}</p>

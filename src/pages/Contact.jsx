@@ -10,7 +10,7 @@ const Contact = () => {
     const message = e.target.message.value;
 
     const phoneNumber = "2348037470961"; // <- Replace with your WhatsApp number in international format (no + or spaces)
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=Hello,Greetings, my name is ${name}. My email is ${email}. Here is my message: ${message}`;
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=Hello,Greetings, my name is ${name}. My email is ${email}. ${message}`;
 
     window.open(whatsappUrl, "_blank");
   
