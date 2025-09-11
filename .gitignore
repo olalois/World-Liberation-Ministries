@@ -1,0 +1,9 @@
+node_modules/
+.cache/
+.next/
+dist/
+build/
+.env
+*.log
+.DS_Store
+public/*.mp4
