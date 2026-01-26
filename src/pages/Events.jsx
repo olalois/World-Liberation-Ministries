@@ -1,32 +1,13 @@
-import React from 'react';
+import React, { useState } from "react";
 
 const Events = () => {
-  const events = [
-    {
-      title: "Jesus The Saviour and Healer",
-      date: "12-09-2025 to 13-09-2025",
-      time: "5pm Daily",
-      image: "wolomcrusade.jpg",
-      description: "Venue: Reigning Christ Ministries Premises, Jattu, Edo State"
-    },
-    {
-      title: "Jesus The Saviour and Healer",
-      date: "12-09-2025 to 13-09-2025",
-      time: "5pm Daily",
-      image: "wolomcrusade.jpg",
-      description: "Venue: Reigning Christ Ministries Premises, Jattu, Edo State"
-    },
-    {
-      title: "Jesus The Saviour and Healer",
-      date: "12-09-2025 to 13-09-2025",
-      time: "5pm Daily",
-      image: "wolomcrusade.jpg",
-      description: "Venue: Reigning Christ Ministries Premises, Jattu, Edo State"
-    }
-  ];
+  const [selectedMedia, setSelectedMedia] = useState(null);
 
-  // 👇 Your own media grid (you can add images/videos here anytime)
-  const gallery = [
+  const galleries = [
+    {
+      title: "Jesus The Saviour & Healer Crusade",
+      media: [
+       
     { type: "image", src: "crusade1a.jpg" },
     { type: "image", src: "crusade1b.jpg" },
     { type: "image", src: "crusade1c.jpg" },
@@ -48,44 +29,100 @@ const Events = () => {
     { type: "video", src: "Vid8.mp4" },
     { type: "video", src: "Vid9.mp4" },
     { type: "video", src: "Vid10.mp4" },
+      ],
+    },
+    {
+      title: "WOLOM @ CAC",
+      media: [
+        { type: "image", src: "atCAC1.jpeg" },
+        { type: "image", src: "atCAC2.jpeg" },
+        { type: "image", src: "atCAC3.jpeg" },
+      ],
+    },
+   
   ];
 
   return (
     <div className="min-h-screen bg-offwhite">
       <div className="container mx-auto p-4">
-        {/* Events Section */}
-        <h1 className="text-3xl font-bold mb-10 mt-20 text-earth">Upcoming Events 🎉</h1>
-        <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {events.map((event, index) => (
-            <li key={index} className="p-4 rounded-lg shadow-lg bg-offwhite-light text-black">
-              <img
-                src={`/${event.image}`}
-                alt={event.title}
-                className="w-full h-64 object-cover rounded-lg mb-2 shadow-lg"
-              />
-              <h2 className="text-xl font-semibold">{event.title}</h2>
-              <p className="text-gray-600">{event.date} | {event.time}</p>
-              <p className="mt-2">{event.description}</p>
-            </li>
-          ))}
-        </ul>
+        <h1 className="text-3xl font-bold mt-20 mb-12 text-earth">
+          Events & Programs 🎉
+        </h1>
 
-        {/* Gallery Section */}
-        <div className="mt-16">
-          <h2 className="text-2xl font-bold text-earth mb-6">Event Gallery 📸</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            {gallery.map((item, index) => (
-              <div key={index} className="rounded-lg overflow-hidden shadow-md">
-                {item.type === "video" ? (
-                  <video src={`/${item.src}`} controls className="w-full h-64 object-cover" />
-                ) : (
-                  <img src={`/${item.src}`} alt={`Gallery item ${index}`} className="w-full h-64 object-cover" />
-                )}
-              </div>
-            ))}
+        {galleries.map((gallery, i) => (
+          <div key={i} className="mb-16">
+            <h2 className="text-2xl font-semibold text-earth mb-6">
+              {gallery.title}
+            </h2>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+              {gallery.media.map((item, index) => (
+                <div
+                  key={index}
+                  className="cursor-pointer overflow-hidden rounded-lg shadow-md hover:scale-105 transition"
+                  onClick={() => setSelectedMedia(item)}
+                >
+                  {item.type === "video" ? (
+                    <video
+                      src={`/${item.src}`}
+                      className="w-full h-48 object-cover"
+                      muted
+                    />
+                  ) : (
+                    <img
+                      src={`/${item.src}`}
+                      alt=""
+                      className="w-full h-48 object-cover"
+                    />
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
+        ))}
+        <div>
+          <ul>
+            <h2 className="text-2xl font-semibold text-earth mb-2">Wolom @ UNEMA Christian Association (UCA)</h2>
+            <span className="pl-5 text-blue-700 mb-2">👇 click below to watch our progam </span>
+            <li><a href="https://www.facebook.com/share/v/1D8XKmGorh/" className="font-bold "> Video 1</a></li>
+            <li><a href="https://www.facebook.com/share/v/1Cpoorid85/" className="font-bold "> Video 2</a></li>
+            <li><a href="https://www.facebook.com/share/v/1BkvuD3PMt/" className="font-bold "> Video 3</a></li>
+            <li><a href="https://www.facebook.com/share/v/1A6Md5QRuf/" className="font-bold "> Video 4</a></li>
+          </ul>
+          <ul>
+            <h2 className="text-2xl font-semibold text-earth mb-2">Wolom @ Church of Eternal Life INC</h2>
+            <span className="pl-5 text-blue-700 mb-2">👇 click below to watch our progam </span>
+            <li><a href="https://www.facebook.com/share/v/17jQJyFZT3/" className="font-bold "> Video 1</a></li>
+            
+          </ul>
         </div>
       </div>
+
+      {/* Modal */}
+      {selectedMedia && (
+        <div
+          className="fixed inset-0 bg-black/80 flex items-center justify-center z-50"
+          onClick={() => setSelectedMedia(null)}
+        >
+          <div className="max-w-4xl w-full p-4">
+            {selectedMedia.type === "video" ? (
+              <video
+                src={`/${selectedMedia.src}`}
+                controls
+                autoPlay
+                className="w-full rounded-lg"
+              />
+            ) : (
+              <img
+                src={`/${selectedMedia.src}`}
+                alt=""
+                className="w-full rounded-lg"
+              />
+            )}
+          </div>
+        </div>
+      )}
+      
     </div>
   );
 };
